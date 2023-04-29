@@ -1,0 +1,224 @@
+#+title: Org B64
+#+options: toc:nil num:nil
+#+toc: headlines t
+
+* Introduction
+
+** What?
+
+Org B64 is an Emacs package that allows you to embed binary files in an org file. This in turn allows you to store these files inside an org file for sharing or for later extraction.
+
+This is similar to what happens when you attach a file to an email: the file is encoded as “plain text” and added to the message, which is recognized by the recipient’s email program and shown as an attachment. When you save the attachment, what the email program does is decode that text and write it to your disk.
+
+Likewise, Org B64 [[https://en.wikipedia.org/wiki/Base64][base64-encode]] one or more files of your choice and add them as "example" special Org blocks. It also adds a function that is used to do the decoding of one or more of these blocks, save them to disk as files, and verify that they match what is expected (technically-speaking, it matches the saved files against their provided SHA256 hashes).
+
+** What for?
+
+When would you want this? Some cases:
+
+1. To share with another Org mode user.
+2. When you can only store or send one file.
+3. When you prefer to store data as plain text.
+4. When some system you use restricts filetypes.
+
+If you end up using this package and find it useful, please let me know, and I might add the example to the list of use cases.
+
+* Usage, and what it looks like
+
+You can either bind keys or use =M-x org-b64-add-files= whenever you want to add files to an org buffer.
+
+** Adding one file
+When you run this command and choose *one file*, this is what happens:
+
+#+begin_src org
+Pressing =C-c C-c= over a =#+call= line will save the file in this folder: [[~/org-b64/]].
+
+,#+call: org-b64-save-file(d="~/org-b64/", f="report.pdf", f64=report.pdf.b64)
+
+,#+name: org-b64-save-file
+,#+begin_src bash :var d="", f="", f64="", sha=sha256...
+,#+end_src
+
+,#+name: sha256
+,#+begin_example...
+,#+end_example
+
+,#+name: report.pdf.b64
+,#+begin_example...
+,#+end_example
+#+end_src
+
+What are those?
+- Inside the =org-b64-save-file= block there’s a Bash function. It’s called by the =#+call= line.
+
+- Inside the =sha256= block you find the SHA256 hashes of the files. It’s used to verify the files’ integrity after you saved them. It helps prevent corruption, because a decoded and saved file should have the same SHA256 value as the file that was once encoded by you or by whomever sent you these files.
+
+- Inside the other blocks you find the base64-encoded files. These are the actual data.
+
+
+At the moment, you can choose between Bash (default) and Emacs Lisp for org-b64-save-file block. The former requires that the recipient have Bash installed. The latter requires that the recipient’s Emacs have the =f.el= library. It’s possible that future versions of this package may offer more options. Or perhaps it may simplify and unify it.
+
+*** A note on speed
+
+The two Bash versions of the decoding function (this one and the “expert” one) currently offer considerably faster decoding than the Emacs Lisp one. This is already noticeable with files of a few megabytes. While testing, I successfully added and extracted a 30MB media file with both Bash versions — but the Elisp one choked at this size.
+
+If you know why the Lisp version is performing slower and how to improve it, please suggest.
+
+** Adding many files
+When you run this command and choose *one directory*, this is what happens if that directory’s direct contents are three PDF files:
+
+#+begin_src org
+Pressing =C-c C-c= over a =#+call= line will save the file in this folder: [[~/org-b64/]].
+=C-c C-v C-s= evaluates the subtree. =C-c C-v C-b= evaluates the buffer. Use one to save many at once.
+If you then press undo (usually =C-/=), the results messages disappear, but you keep the effects.
+
+,#+call: org-b64-save-file(d="~/org-b64/", f="report1.pdf", f64=report1.pdf.b64)
+,#+call: org-b64-save-file(d="~/org-b64/", f="report2.pdf", f64=report2.pdf.b64)
+,#+call: org-b64-save-file(d="~/org-b64/", f="report3.pdf", f64=report3.pdf.b64)
+
+,#+name: org-b64-save-file
+,#+begin_src bash :var d="", f="", f64="", sha=sha256...
+,#+end_src
+
+,#+name: sha256
+,#+begin_example...
+,#+end_example
+
+,#+name: report1.pdf.b64
+,#+begin_example...
+,#+end_example
+
+,#+name: report2.pdf.b64
+,#+begin_example...
+,#+end_example
+
+,#+name: report3.pdf.b64
+,#+begin_example...
+,#+end_example
+#+end_src
+
+It’s the same idea, but with more files.
+
+** You can also use it non-interactively
+
+This:
+#+begin_src emacs-lisp
+(org-b64-add-files nil "~/events/lastevent/pics/" "~/Desktop/event-pictures/")
+#+end_src
+
+will encode all files that are (non-recursively) found under the first directory in your disk and will insert at point in the current Org buffer, together with the default function (because of the =nil=). The extraction function will point extraction to the second directory above, presumably because you want to suggest to your recipient that this one be used. If it doesn’t exist in the machine it is extracted to, it will be created.
+
+** Adding files in “expert mode”
+
+There’s a separate command that you can use to add files: =M-x org-b64-add-files-expert=.
+
+It also defaults to Bash, which in fact is (currently) the only choice. The difference is that the function is much simplified and assumes that no explanation is needed: the recipients know what they’re doing, will look at the code before executing, will modify paths and names as desired, etc. Instead of the separate call lines, it creates a single code block that saves everything (but which the person can delete some lines of for selection, etc).
+
+This version is simpler and looks cleaner — but has last safeguards. No detection whether a file already exists at the saving location (to avoid overwriting), for example.
+
+You may want to choose this one either if:
+1. it’s for your own use and you know your way around code; you know what you’re doing, or
+2. you know that your recipients have Bash and know what they’re doing.
+
+This is what it looks like when you run that command and choose the same directory. Unlike the previous ones, here I expand the =org-b64-save-files= block to show its simplicity.
+
+#+begin_src org
+[[~/org-b64/]]
+
+,#+name: org-b64-save-files
+,#+header: :var f00=report1.pdf.b64 :var f01=report2.pdf.b64 :var f02=report3.pdf.b64
+,#+begin_src bash :results table :var sha=sha256
+mkdir -p ~/org-b64/ && cd "$_" || exit
+<<< "$f00"  base64 -d  > "report1.pdf"
+<<< "$f01"  base64 -d  > "report2.pdf"
+<<< "$f02"  base64 -d  > "report3.pdf"
+<<< "$sha"  sha256sum -c | tr -d :
+,#+end_src
+
+,#+name: sha256
+,#+begin_example...
+,#+end_example
+
+,#+name: report1.pdf.b64
+,#+begin_example...
+,#+end_example
+
+,#+name: report2.pdf.b64
+,#+begin_example...
+,#+end_example
+
+,#+name: report3.pdf.b64
+,#+begin_example...
+,#+end_example
+#+end_src
+
+In “expert” mode, there’s a single src block that saves them all. Here, the results of SHA256 verification show up on a table after execution. Like this:
+
+#+begin_src org
+,#+results: org-b64-save-files
+| report1.pdf | OK |
+| report2.pdf | OK |
+| report3.pdf | OK |
+#+end_src
+
+If a saved file doesn’t match the expected for some reason, you should see something like this:
+
+#+begin_src org
+,#+results: org-b64-save-files
+| report1.pdf | FAILED |
+| report2.pdf | OK     |
+| report3.pdf | OK     |
+#+end_src
+
+* Installation
+
+See my page [[https://flandrew.srht.site/listful/software.html][Software]] for the most up-to-date instructions on how to download and install any of my Emacs packages.
+
+Having downloaded and installed the package and its dependencies, adapt the configurations below to your =init.el= file.
+
+#+begin_src emacs-lisp
+(use-package org-b64
+  :commands (org-b64-add-files
+             org-b64-add-files-expert)
+  :bind (:map org-mode-map
+         ("C-c 6" . org-b64-add-files)
+         ("C-c 4" . org-b64-add-files-expert)))
+#+end_src
+
+These keys are only suggestions. Use what suits you best.
+
+Alternatively, if you don’t have ‘use-package’:
+#+begin_src emacs-lisp
+(require 'org-b64)
+#+end_src
+
+and bind keys accordingly.
+
+* Security
+
+Org B64 has not yet been thoroughly tested by others. I did my best to make it robust against data losses, but GPL’s warnings apply: you use it at your own risk.
+
+Since it deals with reading and writing files (which, in case of bugs, could cause loss of data), test it well and exercise some caution. If you experience problems, please *do report* so that critical bugs can be fixed.
+
+* Limitations
+
+The current version has limitations. Here are some that I noticed:
+
+1. It is certain to break with “misbehaved” filenames. The current version assumes you will add nice directories and files that have no spaces, quotes, newlines, or semicolons in it. To say nothing of parentheses. This may be improved in the future.
+
+2. You may find memory problems when adding too many files or files that are too large. This is because Org tries to syntax highlight and/or hide the encoded data. I don’t know what the actual limit is, and it will depend on your machine. Disabling =font-lock-mode= while processing a large file may help a bit.
+
+* Contributing
+
+See my page [[https://flandrew.srht.site/listful/software.html][Software]] for information about how to contribute to any of my Emacs packages.
+
+* License
+
+This project follows the [[https://reuse.software/][REUSE]] [[https://reuse.software/spec][Specification]] ([[https://reuse.software/faq][FAQ]]), which in turn is built upon [[https://spdx.org][SPDX]].
+
+Therefore, license and copyright information can be found in:
+- each file's comment header, or
+- an adjacent file of the same name with the additional extension =.license=, or
+- the =.reuse/dep5= file
+
+The full text of the licenses can be found in the =LICENSES= subdirectory.

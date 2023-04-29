@@ -1,0 +1,147 @@
+#+title:       Org B64: ideas for improvement
+#+author:      flandrew
+#+language:    en
+#+options:     toc:nil num:nil
+
+* Some ideas for improvement
+
+** Core
+
+*** Robustly deal with strange filenames and make correspondingly acceptable #+names for their b64 blocks.
+
+*** Improve speed of Elisp decoding function
+
+See the README. Summary: currently much slower than Bash for larger files.
+
+*** Would it be possible to depend on neither Bash nor f.el?
+It seems desirable to have a single Elisp function that doesn’t depend on f.el or Bash. This would mean anyone with an Emacs would be able to receive files without you knowing what they have.
+
+1. Would using =make-process= help?
+2. Any simple way to write binary data to file without =f-write-bytes=?
+
+Apparently, =write-region= could be used for this. Something like:
+#+begin_src emacs-lisp
+(write-region (base64-decode-string file.b64) nil "~/org-b64/file")
+#+end_src
+
+I tested with a small .elc file and it worked. But I tested with a 6MB media file and it failed. I don’t know why. But it seems promising. Can it be made robust?
+
+Then, what would we replace ~(f-read file)~ with?
+
+**** An older version that tried to receive a list and unify testing for either Bash or f.el
+But it was growing too much and I gave up on it. Here is a non-working one for an idea of how it looked like, and as a reference:
+
+#+name: org-b64-save-file
+#+begin_src emacs-lisp :results silent :var f64s='()
+(when f64s
+  (let ((f-p    (require 'f nil t))
+        (b64-p  (executable-find "base64"))
+        (bash-p (executable-find "bash")))
+    (when (or f-p (and b64-p bash-p)
+              (error "We need either the f library or Bash"))
+      (when (atom f64s) (setq f64s (list f64s)))
+      (let* ((files (mapcar #'symbol-name f64s) )
+             (wher  (string-join `("File(s): " ,@files "\n"
+                                   "Select a directory for saving: ")))
+             (fdir  (read-directory-name wher default-directory)))
+        (dolist (f64 f64s)
+          (let* ((fnam (symbol-name f64))
+                 (file (concat fdir fnam)))
+            (when (if (file-exists-p file)
+                      (yes-or-no-p (concat "File " fnam " exists in " fdir
+                                           ". Overwrite?"))
+                    t)
+              (if f-p
+                  (f-write-bytes (base64-decode-string f64) file)
+                (shell-command (concat "base64 -d > "
+                                       (shell-quote-argument file)
+                                       " <<< \"" f64 "\""))))))
+        (message "Ok.")))))
+#+end_src
+
+The advantage of having something like this is that the sender doesn’t have to guess what the recipient has installed or not. However, even better would be to use only native Emacs libraries and eliminate the need for both Bash and f.el /if/ that is as fast as Bash in decoding larger files.
+
+*** Use of =org-sbe= and =elisp:= links instead: it seems undesirable
+On one hand, Org links could make the whole thing really compact, and we would be able to store arbitrarily large base64’d data in it. Two big disadvantages, though:
+
+1. Lack of transparency. It makes it harder for the casual user (and experts, too, actually) to inspect it. So it could more easily lend itself to security problems. Src blocks are more easily shown and visible than a huge string in a link.
+
+2. Emacs’s problem dealing with very long lines might choke the buffer.
+
+
+The idea remains somewhat attractive, in that it is very "compact". If someone can convince me that the above is not a problem, it might be worth implementing it.
+
+*** Passing commands to blocks as indirect references
+Is it possible to pass indirect references to blocks?
+
+The call lines are repeating filename and blockname. I tried to use only one of these argument and construct the other with indirection, but I wasn’t successful. Is this possible and desirable?
+
+** Possible new features
+
+*** Making it easy to display images
+
+When the files are images, it would be nice to be able to display them.
+
+Some options below. Which sounds nicest? Other ideas?
+
+**** Create an overlay that replaces base-64 blocks with the image contents
+
+Would that be a good idea?
+
+Images decoded to a temp folder (or to the actual target folder) and then displayed as overlays. I don’t particularly like that option.
+
+**** Create an org buffer to display the images
+Something like this:
+
+#+name: org-b64-save-the-files-and-then-show-them
+#+header: :var d="~/org-b64/" :var fs=(list "100.png" "101.gif")
+#+begin_src emacs-lisp :var just-save=org-b64-save-files
+(ignore just-save) ; that is: save the files and ignore any output
+(let ((buf (get-buffer-create "*Org B64 Display*")))
+  (with-current-buffer buf
+    (goto-char (point-min))   (org-mode)   (insert "* Images\n")
+    (dolist (f fs) (insert "** " f "\n" (concat "[[" d f "]]")  "\n"))
+    (org-display-inline-images (point-min) (point-max))
+    (setq org-cycle-global-status 'contents)
+    (goto-char (point-min)))
+  (switch-to-buffer "*Org B64 Display*"))
+#+end_src
+
+***** The problem is that this didn’t work. Two reasons:
+
+1. Long images can’t be easily scrolled in org mode. I suspect that displaying them in Org isn’t best.
+
+2. It doesn’t actually switch buffers. It displays the results (buffer name), and that’s all. How to force the switch to the other buffer when running code from a src block?
+
+   A workaround would be to insert some link like this one in the buffer:
+
+   [[elisp:(progn (org-sbe org-b64-save-the-files-and-then-show-them) (switch-to-buffer "*Org B64 Display*"))][Show images]]
+
+   But there’s still problem #1. And I’m not a fan of using =elisp:= links here, because what’s to be executed is a bit too hidden even with the confirmation.
+
+**** Create image links for display in ImageMagick
+Something like this:
+
+#+name: org-b64-save-the-files-and-then-show-them
+#+header: :var d="~/org-b64/" :var fs=(list "100.png" "101.gif")
+#+begin_src emacs-lisp :results raw :var just-save=org-b64-save-files
+(ignore just-save) ; that is: save the files and ignore any output
+(search-forward "end_src\n")  ; TODO: add some case-fold t etc
+(insert "\nSee the images here: ")
+(dolist (f fs) (insert "[[" d f "][" f "]]" " "))
+(insert "\n")
+#+end_src
+
+See the images here: [[~/org-b64/100.png][100.png]] [[~/org-b64/101.gif][101.gif]]
+
+***** Two problems
+
+1. Links can be unsafe.
+
+2. ImageMagick-in-Emacs’s control of fit-to-window sucks. How can I make the image centered? At regular size? With choice of zoom? How can I quickly jump to the next one? Etc.
+
+*** Add translations
+
+The messages displayed, instead of hardcoded, could be selected from an alist or plist of translated options at the user’s choice.
+
+But this should only be thought of once the functions themselves are stable enough: whether to merge Elisp and Bash options, whether to change the messages, etc. So, for later.
