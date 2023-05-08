@@ -65,6 +65,7 @@
 
 (require 'org)
 (require 'ob-core)
+(require 'subr-x)   ; ‘string-join’
 
 
 ;;;; User options
