@@ -63,9 +63,10 @@
 ;;; Code:
 ;;;; Libraries
 
-(require 'org)
-(require 'ob-core)
-(require 'subr-x)   ; ‘string-join’
+(require 'org)       ; ‘org-previous-block’, ‘org-cycle’
+(require 'org-macs)  ; ‘org-with-wide-buffer’
+(require 'lisp-mnt)  ; ‘lm-summary’, ‘lm-version’
+(require 'subr-x)    ; ‘string-join’
 
 
 ;;;; User options
