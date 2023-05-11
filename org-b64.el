@@ -86,6 +86,11 @@
                               "https://flandrew.srht.site/listful/sw-emacs"
                               "org-b64")))
 
+(defconst org-b64-version
+  (eval-when-compile
+    (lm-version (or load-file-name buffer-file-name)))
+  "This version of Org B64.")
+
 (defcustom org-b64-hide-blocks-on-startup t
   "When on (non-nil), add a ‘#+startup’ line to make blocks show up folded."
   :type 'boolean
