@@ -26,9 +26,9 @@
 
 ;;; Commentary:
 ;;
-;; Org B64 allows you to embed binary files in an org file. This in turn
-;; allows you to store these files inside an org file for sharing or for later
-;; extraction.
+;; With Org B64 you can easily Base64-encode files into an org file. This
+;; makes possible the easy embedding as plain text of binaries such as images,
+;; audio, and compressed files for later extraction or sharing with friends.
 ;;
 ;;;; For all the details, please do see the README
 ;;

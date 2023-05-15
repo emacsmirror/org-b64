@@ -6,11 +6,11 @@
 
 ** What?
 
-Org B64 is an Emacs package that allows you to embed binary files in an org file. This in turn allows you to store these files inside an org file for sharing or for later extraction.
+With Org B64 you can easily [[https://en.wikipedia.org/wiki/Base64][Base64-encode]] files into an org file. This makes possible the easy embedding as plain text of binaries such as images, audio, and compressed files for later extraction or sharing with friends.
 
 This is similar to what happens when you attach a file to an email: the file is encoded as “plain text” and added to the message, which is recognized by the recipient’s email program and shown as an attachment. When you save the attachment, what the email program does is decode that text and write it to your disk.
 
-Likewise, Org B64 [[https://en.wikipedia.org/wiki/Base64][base64-encode]] one or more files of your choice and add them as "example" special Org blocks. It also adds a function that is used to do the decoding of one or more of these blocks, save them to disk as files, and verify that they match what is expected (technically-speaking, it matches the saved files against their provided SHA256 hashes).
+Likewise, Org B64 Base64-encodes one or more files of your choice and add them as “example” special Org blocks. It also adds a function that can be used to decode one or more of these blocks, save them to disk as files, and verify that they match what is expected (technically-speaking, it matches the saved files against their provided SHA256 hashes).
 
 ** What for?
 
