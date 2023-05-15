@@ -1,6 +1,5 @@
 
-
-# Org B64 — Embed binary files in an Org file for easy sharing
+# Org B64 — Base64-encode files into Org for easy sharing
 
 [Read Org B64's README here](https://flandrew.srht.site/listful/sw-emacs-org-b64.html).
 

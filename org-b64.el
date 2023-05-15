@@ -1,4 +1,4 @@
-;;; org-b64.el --- Embed binary files in an Org file for easy sharing -*- lexical-binding: t -*-
+;;; org-b64.el --- Base64-encode files into Org for easy sharing -*- lexical-binding: t -*-
 
 ;; SPDX-FileCopyrightText:  © flandrew <https://keyoxide.org/191F5B3E212EF1E515C19918AF32B9A5C1CCCB2D>
 ;; SPDX-License-Identifier: GPL-3.0-or-later
