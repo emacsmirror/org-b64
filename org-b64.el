@@ -374,7 +374,8 @@ It assumes that no explanation is needed; that the recipients know what
 they’re doing; that they will look at the code before executing; that they
 will modify paths and names as desired; etc.
 
-To use this function, you need Bash. The recipient, too, needs Bash to decode.
+To use this function, you need Bash. The recipient, too, needs Bash
+to decode.
 
 See ‘org-b64-add-files’ for explanation on SRC-PATH and REC-PATH."
   (interactive)
