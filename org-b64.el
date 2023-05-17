@@ -67,6 +67,7 @@
 (require 'org-macs)  ; ‘org-with-wide-buffer’
 (require 'lisp-mnt)  ; ‘lm-summary’, ‘lm-version’
 (require 'subr-x)    ; ‘string-join’
+(require 'seq)       ; ‘seq-position’
 
 
 ;;;; User options
