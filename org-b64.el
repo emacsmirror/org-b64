@@ -9,7 +9,7 @@
 ;; Version:           0.3.3
 ;; Homepage:          <https://flandrew.srht.site/listful/software.html>
 ;; Keywords:          files, convenience, outlines
-;; Package-Requires:  ((emacs "25.1") (org "9.0"))
+;; Package-Requires:  ((emacs "25.1"))
 ;;---------------------------------------------------------------------------
 
 ;; This file is part of Org B64, which is NOT part of GNU Emacs.
