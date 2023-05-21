@@ -3,8 +3,14 @@
 #+toc: headlines t
 
 * Introduction
+:PROPERTIES:
+:custom_id:          introduction
+:END:
 
 ** What?
+:PROPERTIES:
+:custom_id:          what
+:END:
 
 With Org B64 you can easily [[https://en.wikipedia.org/wiki/Base64][Base64-encode]] files into an org file. This makes possible the easy embedding as plain text of binaries such as images, audio, and compressed files for later extraction or sharing with friends.
 
@@ -13,6 +19,9 @@ This is similar to what happens when you attach a file to an email: the file is 
 Likewise, Org B64 Base64-encodes one or more files of your choice and add them as “example” special Org blocks. It also adds a function that can be used to decode one or more of these blocks, save them to disk as files, and verify that they match what is expected (technically-speaking, it matches the saved files against their provided SHA256 hashes).
 
 ** What for?
+:PROPERTIES:
+:custom_id:          what-for
+:END:
 
 When would you want this? Some cases:
 
@@ -24,10 +33,16 @@ When would you want this? Some cases:
 If you end up using this package and find it useful, please let me know, and I might add the example to the list of use cases.
 
 * Usage, and what it looks like
+:PROPERTIES:
+:custom_id:          usage-and-what-it-looks-like
+:END:
 
 You can either bind keys or use =M-x org-b64-add-files= whenever you want to add files to an org buffer.
 
 ** Adding one file
+:PROPERTIES:
+:custom_id:          adding-one-file
+:END:
 When you run this command and choose *one file*, this is what happens:
 
 #+begin_src org
@@ -59,12 +74,18 @@ What are those?
 At the moment, you can choose between Bash (default) and Emacs Lisp for org-b64-save-file block. The former requires that the recipient have Bash installed. The latter requires that the recipient’s Emacs have the =f.el= library. It’s possible that future versions of this package may offer more options. Or perhaps it may simplify and unify it.
 
 *** A note on speed
+:PROPERTIES:
+:custom_id:          a-note-on-speed
+:END:
 
 The two Bash versions of the decoding function (this one and the “expert” one) currently offer considerably faster decoding than the Emacs Lisp one. This is already noticeable with files of a few megabytes. While testing, I successfully added and extracted a 30MB media file with both Bash versions — but the Elisp one choked at this size.
 
 If you know why the Lisp version is performing slower and how to improve it, please suggest.
 
 ** Adding many files
+:PROPERTIES:
+:custom_id:          adding-many-files
+:END:
 When you run this command and choose *one directory*, this is what happens if that directory’s direct contents are three PDF files:
 
 #+begin_src org
@@ -100,6 +121,9 @@ If you then press undo (usually =C-/=), the results messages disappear, but you 
 It’s the same idea, but with more files.
 
 ** You can also use it non-interactively
+:PROPERTIES:
+:custom_id:          you-can-also-use-it-non-interactively
+:END:
 
 This:
 #+begin_src emacs-lisp
@@ -109,6 +133,9 @@ This:
 will encode all files that are (non-recursively) found under the first directory in your disk and will insert at point in the current Org buffer, together with the default function (because of the =nil=). The extraction function will point extraction to the second directory above, presumably because you want to suggest to your recipient that this one be used. If it doesn’t exist in the machine it is extracted to, it will be created.
 
 ** Adding files in “expert mode”
+:PROPERTIES:
+:custom_id:          adding-files-in-expert-mode
+:END:
 
 There’s a separate command that you can use to add files: =M-x org-b64-add-files-expert=.
 
@@ -171,6 +198,9 @@ If a saved file doesn’t match the expected for some reason, you should see som
 #+end_src
 
 * Installation
+:PROPERTIES:
+:custom_id:          installation
+:END:
 
 See my page [[https://flandrew.srht.site/listful/software.html][Software]] for the most up-to-date instructions on how to download and install any of my Emacs packages.
 
@@ -195,12 +225,18 @@ Alternatively, if you don’t have ‘use-package’:
 and bind keys accordingly.
 
 * Security
+:PROPERTIES:
+:custom_id:          security
+:END:
 
 Org B64 has not yet been thoroughly tested by others. I did my best to make it robust against data losses, but GPL’s warnings apply: you use it at your own risk.
 
 Since it deals with reading and writing files (which, in case of bugs, could cause loss of data), test it well and exercise some caution. If you experience problems, please *do report* so that critical bugs can be fixed.
 
 * Limitations
+:PROPERTIES:
+:custom_id:          limitations
+:END:
 
 The current version has limitations. Here are some that I noticed:
 
@@ -209,10 +245,16 @@ The current version has limitations. Here are some that I noticed:
 2. You may find memory problems when adding too many files or files that are too large. This is because Org tries to syntax highlight and/or hide the encoded data. I don’t know what the actual limit is, and it will depend on your machine. Disabling =font-lock-mode= while processing a large file may help a bit.
 
 * Contributing
+:PROPERTIES:
+:custom_id:          contributing
+:END:
 
 See my page [[https://flandrew.srht.site/listful/software.html][Software]] for information about how to contribute to any of my Emacs packages.
 
 * License
+:PROPERTIES:
+:custom_id:          license
+:END:
 
 This project follows the [[https://reuse.software/][REUSE]] [[https://reuse.software/spec][Specification]] ([[https://reuse.software/faq][FAQ]]), which in turn is built upon [[https://spdx.org][SPDX]].
 
