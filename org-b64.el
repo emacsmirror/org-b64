@@ -187,6 +187,7 @@ Return the binary data as unibyte string."
 
 
 ;;;;; Auxiliary
+
 (defun org-b64--verify-save-file-function (opt)
   "Decodes a save-file-function function for verification and editing.
 Options OPT for FUN are: ‘:bash’ and ‘:elisp’."
