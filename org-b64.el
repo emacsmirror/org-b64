@@ -6,7 +6,7 @@
 ;;---------------------------------------------------------------------------
 ;; Author:            flandrew
 ;; Created:           2021-06-09
-;; Version:           0.3.4
+;; Version:           0.3.5-git
 ;; Homepage:          <https://flandrew.srht.site/listful/software.html>
 ;; Keywords:          files, convenience, outlines
 ;; Package-Requires:  ((emacs "25.1"))
@@ -63,34 +63,37 @@
 ;;; Code:
 ;;;; Libraries
 
-(require 'org)       ; ‘org-previous-block’, ‘org-cycle’
-(require 'org-macs)  ; ‘org-with-wide-buffer’
-(require 'lisp-mnt)  ; ‘lm-summary’, ‘lm-version’
 (require 'subr-x)    ; ‘string-join’
 (require 'seq)       ; ‘seq-position’
+(require 'org)       ; ‘org-previous-block’, ‘org-cycle’
+(require 'org-macs)  ; ‘org-with-wide-buffer’
+(require 'lisp-mnt)  ; ‘lm-summary’, ‘lm-version’, ‘lm-homepage’
 
 
-;;;; User options
+;;;; Package metadata
+
+(defconst org-b64--name "Org B64")
+
+(defconst org-b64--dot-el
+  (format "%s.el" (file-name-sans-extension (eval-and-compile
+                                              (or load-file-name
+                                                  buffer-file-name)))))
+(defconst org-b64--readme-org
+  (expand-file-name "README.org" (file-name-directory org-b64--dot-el)))
+
+(defconst org-b64--summary  (lm-summary  org-b64--dot-el))
+(defconst org-b64--version  (lm-version  org-b64--dot-el))
+(defconst org-b64--homepage (lm-homepage org-b64--dot-el))
+
+
+;;;; Customizable variables
 
 (defgroup org-b64 nil
-  (eval-when-compile
-    (lm-summary (or load-file-name buffer-file-name)))
-  :group 'org
+  (format "%s." org-b64--summary)
+  :group 'convenience
   :link  '(emacs-library-link :tag "Lisp file" "org-b64.el")
-  :link  `(file-link :tag "README.org"
-                     ,(expand-file-name "README.org"
-                                        (file-name-directory
-                                         (or load-file-name
-                                             buffer-file-name))))
-  :link  `(url-link  :tag "Homepage"
-                     ,(format "%s-%s.html"
-                              "https://flandrew.srht.site/listful/sw-emacs"
-                              "org-b64")))
-
-(defconst org-b64-version
-  (eval-when-compile
-    (lm-version (or load-file-name buffer-file-name)))
-  "This version of Org B64.")
+  :link  `(file-link :tag "README.org" ,org-b64--readme-org)
+  :link  `(url-link  :tag "Homepage"   ,org-b64--homepage))
 
 (defcustom org-b64-hide-blocks-on-startup t
   "When on (non-nil), add a ‘#+startup’ line to make blocks show up folded."
@@ -124,7 +127,7 @@ Elisp: requires that the recipients have the f.el library in their Emacs."
   :group 'org-b64)
 
 
-;;;; Variables
+;;;; Other variables
 
 (defvar org-b64-save-file--elisp-b64d  "
 KGFuZCAob3JnLXN0cmluZy1udy1wIGQpCiAgICAgKG9yZy1zdHJpbmctbnctcCBmKQogICAgIChv
