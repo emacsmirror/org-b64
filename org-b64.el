@@ -6,9 +6,9 @@
 ;;---------------------------------------------------------------------------
 ;; Author:            flandrew
 ;; Created:           2021-06-09
-;; Version:           0.3.5
+;; Version:           0.3.6-git
 ;; Homepage:          <https://flandrew.srht.site/listful/software.html>
-;; Keywords:          files, convenience, outlines
+;; Keywords:          files, outlines
 ;; Package-Requires:  ((emacs "25.1"))
 ;;---------------------------------------------------------------------------
 
@@ -90,7 +90,8 @@
 
 (defgroup org-b64 nil
   (format "%s." org-b64--summary)
-  :group 'convenience
+  :group 'files
+  :group 'org
   :link  '(emacs-library-link :tag "Lisp file" "org-b64.el")
   :link  `(file-link :tag "README.org" ,org-b64--readme-org)
   :link  `(url-link  :tag "Homepage"   ,org-b64--homepage))
