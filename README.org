@@ -260,9 +260,9 @@ See my page [[https://flandrew.srht.site/listful/software.html][Software]] for i
 This release brings new commands.
 *** New features
 **** New commands
-***** [[#org-b64-see-readme][org-b64-see-readme]]
+***** =org-b64-see-readme=
 to open this very README.org.
-***** [[#org-b64-see-news][org-b64-see-news]]
+***** =org-b64-see-news=
 to open README.org, narrow into the News heading, skip to the latest, recenter, and show branches.
 ** 0.3.0
 *** Release
