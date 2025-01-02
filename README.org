@@ -251,6 +251,22 @@ The current version has limitations. Here are some that I noticed:
 
 See my page [[https://flandrew.srht.site/listful/software.html][Software]] for information about how to contribute to any of my Emacs packages.
 
+* News
+:PROPERTIES:
+:custom_id:          news
+:END:
+** 0.4.0 (unreleased — not yet tagged)
+*** Org B64 News
+This release brings new commands.
+*** New features
+**** New commands
+***** [[#org-b64-see-readme][org-b64-see-readme]]
+to open this very README.org.
+***** [[#org-b64-see-news][org-b64-see-news]]
+to open README.org, narrow into the News heading, skip to the latest, recenter, and show branches.
+** 0.3.0
+*** Release
+
 * License
 :PROPERTIES:
 :custom_id:          license
