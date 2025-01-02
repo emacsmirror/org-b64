@@ -69,23 +69,25 @@
 (require 'seq)       ; ‘seq-position’
 (require 'org)       ; ‘org-previous-block’, ‘org-cycle’
 (require 'org-macs)  ; ‘org-with-wide-buffer’
-(require 'lisp-mnt)  ; ‘lm-summary’, ‘lm-version’, ‘lm-homepage’
+(require 'lisp-mnt)  ; ‘lm-summary’, ‘lm-homepage’, ‘lm-version’, ‘lm-header’
 
 
 ;;;; Package metadata
 
-(defconst org-b64--name "Org B64")
+(defvar org-b64--name "Org B64")
 
-(defconst org-b64--dot-el
+(defvar org-b64--dot-el
   (format "%s.el" (file-name-sans-extension (eval-and-compile
                                               (or load-file-name
                                                   buffer-file-name)))))
-(defconst org-b64--readme-org
+(defvar org-b64--readme-org
   (expand-file-name "README.org" (file-name-directory org-b64--dot-el)))
 
-(defconst org-b64--summary  (lm-summary  org-b64--dot-el))
-(defconst org-b64--version  (lm-version  org-b64--dot-el))
-(defconst org-b64--homepage (lm-homepage org-b64--dot-el))
+(defvar org-b64--summary  (lm-summary   org-b64--dot-el))
+(defvar org-b64--homepage (lm-homepage  org-b64--dot-el))
+(defvar org-b64--version  (lm-with-file org-b64--dot-el
+                            (or (lm-header "package-version")
+                                (lm-version))))
 
 
 ;;;; Customizable variables
