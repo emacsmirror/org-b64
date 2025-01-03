@@ -9,7 +9,7 @@
 ;; Keywords:  files, outlines
 ;; Homepage:  <https://flandrew.srht.site/listful/software.html>
 ;;---------------------------------------------------------------------------
-;; Package-Version:  0.4.1-git
+;; Package-Version:  0.4.1
 ;; Package-Requires: ((emacs "25.1"))
 ;;---------------------------------------------------------------------------
 
