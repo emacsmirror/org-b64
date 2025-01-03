@@ -5,11 +5,11 @@
 ;;---------------------------------------------------------------------------
 ;; Author:    flandrew
 ;; Created:   2021-06-09
-;; Updated:   2025-01-02
+;; Updated:   2025-01-03
 ;; Keywords:  files, outlines
 ;; Homepage:  <https://flandrew.srht.site/listful/software.html>
 ;;---------------------------------------------------------------------------
-;; Package-Version:  0.4.0
+;; Package-Version:  0.4.1-git
 ;; Package-Requires: ((emacs "25.1"))
 ;;---------------------------------------------------------------------------
 
@@ -142,7 +142,7 @@ Elisp: requires that the recipients have the f.el library in their Emacs."
 
 ;;;; Other variables
 
-(defvar org-b64-save-file--elisp-b64d  "
+(defvar org-b64--save-file-elisp-b64d  "
 KGFuZCAob3JnLXN0cmluZy1udy1wIGQpCiAgICAgKG9yZy1zdHJpbmctbnctcCBmKQogICAgIChv
 cmctc3RyaW5nLW53LXAgKHN1YnN0cmluZyBmNjQgMCAzKSkgOyBtdWNoIGZhc3RlcgogICAgIChp
 ZiAobm90IChyZXF1aXJlICdmIG5pbCB0KSkKICAgICAgICAgKG1lc3NhZ2UgIldlIG5lZWQgdGhl
@@ -166,7 +166,7 @@ Parameters ‘d’, ‘f’ and ‘f64’ will be passed by the ‘#+call:’ li
 It’s base-64’d here for convenience: it preserves indentation. Please do
 decode and verify it with (org-b64--verify-save-file-function :elisp).")
 
-(defvar org-b64-save-file--bash-b64d  "
+(defvar org-b64--save-file-bash-b64d  "
 KFtbIC16ICIkZCIgXV0gfHwgW1sgLXogIiRmIiBdXSB8fCBbWyAteiAiJGY2NCIgXV0pICYmIGV4
 aXQKZGlyPSIkKHNlZCAic3xefnwkSE9NRXwiIDw8PCAiJGQiKSI7IGZkPSIkZGlyLyRmIgpta2Rp
 ciAtcCAiJGRpciIgJiYgY2QgIiRkaXIiIHx8IGV4aXQKW1sgLWYgIiRmZCIgXV0gJiYgeyBlY2hv
@@ -208,8 +208,8 @@ Options OPT for FUN are: ‘:bash’ and ‘:elisp’."
                  (:bash  'shell-script-mode)
                  (:elisp 'emacs-lisp-mode)))
          (bfb  (pcase opt
-                 (:bash  'org-b64-save-file--bash-b64d)
-                 (:elisp 'org-b64-save-file--elisp-b64d)))
+                 (:bash  'org-b64--save-file-bash-b64d)
+                 (:elisp 'org-b64--save-file-elisp-b64d)))
          (buf  (get-buffer-create (concat "*" (symbol-name bfb) "*")))
          (dec  (base64-decode-string (symbol-value bfb))))
     (switch-to-buffer buf)   (funcall mode)   (insert dec)))
@@ -329,8 +329,8 @@ REC-PATH is the path suggested for the recipient."
           ;; remove the ":"
           "#+begin_src " (substring (symbol-name dec-fun) 1) "\n"
           (base64-decode-string (pcase dec-fun
-                                  (:bash  org-b64-save-file--bash-b64d)
-                                  (:elisp org-b64-save-file--elisp-b64d)
+                                  (:bash  org-b64--save-file-bash-b64d)
+                                  (:elisp org-b64--save-file-elisp-b64d)
                                   (_      (error "Function missing"))))
           "#+end_src\n")
   (org-b64--hide-last-block))
