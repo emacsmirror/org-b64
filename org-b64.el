@@ -316,8 +316,8 @@ REC-PATH is the path suggested for the recipient."
 (defun org-b64--make-call-lines (src-files rec-path)
   "Given a list of full-path SRC-FILES, create #+call: lines.
 REC-PATH is the path suggested for the recipient."
-  (dolist (file src-files)
-    (let ((fname  (file-name-nondirectory file)))
+  (dolist (file  src-files)
+    (let ((fname (file-name-nondirectory file)))
       (insert "#+call: org-b64-save-file("
               "d=\""  rec-path "\", "
               "f=\""  fname    "\", "
