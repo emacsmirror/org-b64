@@ -107,36 +107,31 @@
 (defcustom org-b64-hide-blocks-on-startup t
   "When on (non-nil), add a ‘#+startup’ line to make blocks show up folded."
   :package-version '(org-b64 "0.3.0")
-  :group 'org-b64
-  :type  'boolean)
+  :type 'boolean)
 
 (defcustom org-b64-add-instruction-p t
   "Whether to ever add instruction on how to batch-save."
   :package-version '(org-b64 "0.3.0")
-  :group 'org-b64
-  :type  'boolean)
+  :type 'boolean)
 
 (defcustom org-b64-min-files-to-add-instruction 3
   "Minimum number of files needed to add instruction on how to batch-save.
 Only considered when ‘org-b64-add-instruction-p’ is non-nil."
   :package-version '(org-b64 "0.3.0")
-  :group 'org-b64
-  :type  'integer)
+  :type 'natnum)
 
 (defcustom org-b64-rec-path "~/org-b64/"
   "The suggested path for files to be decoded+saved later.
 This is what your recipients will see, and where it will be saved, if they
 don’t change it."
   :package-version '(org-b64 "0.3.0")
-  :group 'org-b64
-  :type  'directory)
+  :type 'directory)
 
 (defcustom org-b64-save-file-function :bash
   "Choice of function to use for the decoding block.
 Bash:  requires that the recipients have Bash in their system.
 Elisp: requires that the recipients have the f.el library in their Emacs."
   :package-version '(org-b64 "0.3.0")
-  :group 'org-b64
   :type '(choice (const :tag "Bash"  :bash)
                  (const :tag "Elisp" :elisp)))
 
