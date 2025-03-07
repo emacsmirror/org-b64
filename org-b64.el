@@ -229,9 +229,9 @@ An empty string is the same as ‘default-directory’, so it returns a list of
 all files in it."
   (or (file-exists-p path)
       (user-error "File or directory %s doesn’t exist" path))
-  (cond ((file-directory-p path) (org-b64--only-files path t))
-        ((file-regular-p path) (list (expand-file-name path)))
-        (t  (error "Not a file or directory: %s" path))))
+  (cond ((file-directory-p path)   (org-b64--only-files path t))
+        ((file-regular-p path)    (list (expand-file-name path)))
+        (:otherwise  (error "Not a file or directory: %s" path))))
 
 (defun org-b64--select-src-files (path)
   "Given a PATH, return a list with selected files."
