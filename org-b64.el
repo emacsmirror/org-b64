@@ -5,11 +5,11 @@
 ;;---------------------------------------------------------------------------
 ;; Author:    flandrew
 ;; Created:   2021-06-09
-;; Updated:   2025-01-03
+;; Updated:   2025-03-07
 ;; Keywords:  files, outlines
 ;; Homepage:  <https://flandrew.srht.site/listful/software.html>
 ;;---------------------------------------------------------------------------
-;; Package-Version:  0.4.1
+;; Package-Version:  0.4.2-git
 ;; Package-Requires: ((emacs "25.1"))
 ;;---------------------------------------------------------------------------
 
@@ -68,11 +68,12 @@
 ;;; Code:
 ;;;; Libraries
 
-(require 'subr-x)    ; ‘string-join’
 (require 'seq)       ; ‘seq-position’
 (require 'org)       ; ‘org-previous-block’, ‘org-cycle’
 (require 'org-macs)  ; ‘org-with-wide-buffer’
 (require 'lisp-mnt)  ; ‘lm-summary’, ‘lm-homepage’, ‘lm-version’, ‘lm-header’
+(eval-when-compile
+  (require 'subr-x)) ; ‘string-join’
 
 
 ;;;; Package metadata
