@@ -197,6 +197,31 @@ If a saved file doesn’t match the expected for some reason, you should see som
 | report3.pdf | OK     |
 #+end_src
 
+** Adding files in “minimalist mode”
+:PROPERTIES:
+:custom_id:          adding-files-in-minimalist-mode
+:END:
+
+There’s yet another expert command: =M-x org-b64-add-file-minimal=.
+
+Similarly to =org-b64-add-file-expert=, it’s much simplified and assumes that no explanation is needed: the recipients know what they’re doing, will look at the code before executing, will modify paths and names as desired, etc. It also does not detect whether a file already exists at the saving location to avoid overwriting.
+
+It differs from =org-b64-add-file-expert= because:
+- only one file can be added;
+- there's only one block, which includes the text of the base64-encoded file;
+- there's no SHA256 verification.
+
+This is what it inserts when you run the command and pick the file =report.pdf=:
+
+#+begin_src org
+,#+name: report.pdf
+,#+begin_src bash :results silent
+mkdir -p ~/org-b64/; cd "$_"|| exit
+base64 -d > report.pdf <<<"
+KiBCaW5hcnkgY29udGVudHMgb2YgcmVwb3J0LnBkZiAqCg=="
+,#+end_src
+#+end_src
+
 * Installation
 :PROPERTIES:
 :custom_id:          installation
@@ -209,10 +234,12 @@ Having downloaded and installed the package and its dependencies, adapt the conf
 #+begin_src emacs-lisp
 (use-package org-b64
   :commands (org-b64-add-files
-             org-b64-add-files-expert)
+             org-b64-add-files-expert
+             org-b64-add-files-minimal)
   :bind (:map org-mode-map
          ("C-c 6" . org-b64-add-files)
-         ("C-c 4" . org-b64-add-files-expert)))
+         ("C-c 5" . org-b64-add-files-expert)
+         ("C-c 4" . org-b64-add-files-minimal)))
 #+end_src
 
 These keys are only suggestions. Use what suits you best.

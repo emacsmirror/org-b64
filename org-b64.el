@@ -5,11 +5,11 @@
 ;;---------------------------------------------------------------------------
 ;; Author:    flandrew
 ;; Created:   2021-06-09
-;; Updated:   2025-03-07
+;; Updated:   2025-03-17
 ;; Keywords:  files, outlines
 ;; Homepage:  <https://flandrew.srht.site/listful/software.html>
 ;;---------------------------------------------------------------------------
-;; Package-Version:  0.4.2
+;; Package-Version:  0.5-git
 ;; Package-Requires: ((emacs "25.1"))
 ;;---------------------------------------------------------------------------
 
@@ -405,6 +405,27 @@ See ‘org-b64-add-files’ for explanation on SRC-PATH and REC-PATH."
      (org-b64--make-bash-expert-block src-files rec-path)
      (org-b64--make-sha256-list-block src-files)
      (org-b64--make-encoded-blocks    src-files))))
+
+;;;###autoload
+(defun org-b64-add-file-minimal (&optional _ src-path rec-path)
+  "Make Base64 block from a file. Minimalist version.
+No safeguards. A simple src block. One file only."
+  (interactive)
+  (setq rec-path (file-name-as-directory (or rec-path org-b64-rec-path))
+        src-path (or src-path (read-file-name
+                               "File to base64-encode: ")))
+  (let* ((filename (file-name-nondirectory src-path))
+         (b64-text (base64-encode-string
+                    (org-b64--f-read-bytes src-path)))
+         (template "\
+#+name: %s
+#+begin_src bash :results silent
+mkdir -p %s; cd \"$_\"\ || exit
+base64 -d > %s <<<\"
+%s\"
+#+end_src"))
+    (insert (format template filename rec-path filename b64-text))
+    (org-previous-block 1) (org-cycle)))
 
 
 ;;;;; See README
