@@ -1,5 +1,5 @@
-#+title: Org B64
 #+options: toc:nil num:nil
+#+title: Org B64
 #+toc: headlines t
 
 * Introduction
@@ -282,9 +282,16 @@ See my page [[https://flandrew.srht.site/listful/software.html][Software]] for i
 :PROPERTIES:
 :custom_id:          news
 :END:
+** 0.5.0 (unreleased — not yet tagged)
+*** Org B64 News
+This release brings a new command.
+*** New features
+**** New commands
+***** =org-b64-add-file-minimal=
+to insert a short single block containing two lines of bash that base64-decode and save a single file.
 ** 0.4.0
 *** Org B64 News
-This release brings new commands.
+This release brings two new commands.
 *** New features
 **** New commands
 ***** =org-b64-see-readme=
