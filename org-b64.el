@@ -5,11 +5,11 @@
 ;;---------------------------------------------------------------------------
 ;; Author:    flandrew
 ;; Created:   2021-06-09
-;; Updated:   2025-03-17
+;; Updated:   2025-05-03
 ;; Keywords:  files, outlines
 ;; Homepage:  <https://flandrew.srht.site/listful/software.html>
 ;;---------------------------------------------------------------------------
-;; Package-Version:  0.5.0
+;; Package-Version:  0.5.0.1-git
 ;; Package-Requires: ((emacs "25.1"))
 ;;---------------------------------------------------------------------------
 
@@ -55,7 +55,7 @@
 ;; ‘f-read-bytes’, so that there would be no external dependencies for
 ;; *creating* org-b64 blocks.
 ;;
-;; About f.el:
+;; f.el
 ;;   SPDX-FileCopyrightText:  © 2013 Johan Andersson
 ;;   SPDX-License-Identifier: GPL-3.0-or-later
 ;;   Author:                  Johan Andersson
